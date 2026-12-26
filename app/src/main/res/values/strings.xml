@@ -5,4 +5,5 @@
     <string name="delete">DELETE</string>
     <string name="save">SAVE</string>
     <string name="location_name">Location Name</string>
+    <string name="my_location">Go to my location</string>
 </resources>

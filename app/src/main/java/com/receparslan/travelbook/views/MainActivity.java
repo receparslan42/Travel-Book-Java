@@ -1,9 +1,12 @@
 package com.receparslan.travelbook.views;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -15,12 +18,9 @@ import androidx.room.Room;
 
 import com.receparslan.travelbook.R;
 import com.receparslan.travelbook.databinding.ActivityMainBinding;
-import com.receparslan.travelbook.model.Location;
 import com.receparslan.travelbook.recycler_adapter.RecyclerAdapter;
 import com.receparslan.travelbook.roomDB.AppDatabase;
 import com.receparslan.travelbook.roomDB.LocationDAO;
-
-import java.util.List;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
@@ -29,12 +29,13 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 public class MainActivity extends AppCompatActivity {
 
     private final CompositeDisposable compositeDisposable = new CompositeDisposable(); // Disposable for RxJava operations
-    private List<Location> locationList; // List of locations
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        // The theme is always light, so keep the system bar icons dark
+        SystemBarStyle barStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
+        EdgeToEdge.enable(this, barStyle, barStyle);
 
         // View binding
         ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater()); // Inflate view binding
@@ -61,13 +62,11 @@ public class MainActivity extends AppCompatActivity {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(locations -> {
-                    locationList = locations;
-
                     // Set recycler view with location list
                     RecyclerView recyclerView = binding.recyclerView;
-                    recyclerView.setAdapter(new RecyclerAdapter(locationList));
+                    recyclerView.setAdapter(new RecyclerAdapter(locations));
                     recyclerView.setLayoutManager(new LinearLayoutManager(this));
-                }));
+                }, throwable -> Toast.makeText(this, "Could not load the locations!", Toast.LENGTH_SHORT).show()));
     }
 
     // Create options menu and inflate it

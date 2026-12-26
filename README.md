@@ -8,14 +8,15 @@ A simple, clean Android app to save, list, view, and manage your favorite places
 - Browse saved places in a RecyclerView list
 - Tap a place to view it on the map with a marker
 - Delete a saved place with confirmation
-- Runtime permission handling for fine location
+- Runtime permission handling for precise or approximate location
 
 ## Tech Stack
 - Java, AndroidX, Material 3
 - Google Maps SDK for Android
 - Room (Entity/DAO/Database) + RxJava3 (Flowable/Completable)
 - ViewBinding
-- Min SDK 24, Target/Compile SDK 36
+- Min SDK 24, Target/Compile SDK 37
+- Android Gradle Plugin 9.5.3, Gradle 9.9.4, Java 11 language level
 
 ## App Structure
 ```
@@ -37,8 +38,9 @@ app/src/main/res/
 
 ## Setup
 1) Prerequisites
-   - Android Studio (Giraffe or newer recommended)
-   - Android SDK 24+
+   - The latest stable Android Studio (it must support Android Gradle Plugin 9.5)
+   - Android SDK Platform 37
+   - A device or emulator running Android 7.0 (API 24) or newer
    - A Google Maps API key with Maps SDK for Android enabled
 
 2) Add your Maps API key
